@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood Düzeltici PRO 💙</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #2c2c2c, #3a3a3a);
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+h1 {
+    margin-top: 30px;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    margin: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    background: #00bfff;
+    color: white;
+}
+
+#sonuc {
+    margin-top: 30px;
+    font-size: 18px;
+    padding: 0 20px;
+}
+
+.lale {
+    position: absolute;
+    font-size: 22px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {transform: translateY(-50px);}
+    100% {transform: translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>🚨 Mood Düzeltme Sistemi 🚨</h1>
+<p>Prenses modu aktif 🥺</p>
+
+<button onclick="saril()">🤗 Sarılma simülasyonu</button>
+<button onclick="komik()">😂 Moral yükselt</button>
+<button onclick="naz()">👑 Naz modu</button>
+
+<div id="sonuc"></div>
+
+<script>
+
+function geriSayim(mesaj, finalMesaj) {
+    let sayac = 10;
+    document.getElementById("sonuc").innerHTML = mesaj + "<br><br>" + sayac;
+
+    let interval = setInterval(() => {
+        sayac--;
+        document.getElementById("sonuc").innerHTML = mesaj + "<br><br>" + sayac;
+
+        if (sayac == 0) {
+            clearInterval(interval);
+            document.getElementById("sonuc").innerHTML = finalMesaj;
+        }
+    }, 1000);
+}
+
+// SARILMA
+function saril() {
+    geriSayim(
+        "Gözlerini kapat… 🤍<br>Sana sarıldığımı hayal et… sıkı sıkı…",
+        "Ben hep buradayım… 🤍<br>Seni çok seviyorum…<br>ve her zaman mutlu olmanı istiyorum 💙"
+    );
+}
+
+// KOMİK + MORAL
+function komik() {
+    geriSayim(
+        "Hazır ol… moral yükleniyor 😎<br>Gülmeye hazır mısın?",
+        "Şu an resmi olarak moralin +100 oldu 🎮<br>Çünkü sen üzgünken bile dünyanın en tatlı insanısın 😌💙"
+    );
+}
+
+// NAZ MODU
+function naz() {
+    geriSayim(
+        "Tamam naz yapabilirsin… 😌<br>Ben burda sabırla bekliyorum…",
+        "Ne kadar naz yaparsan yap…<br>ben seni sevmekten vazgeçmem 🤍<br>çünkü sen benim en güzel şeyimsin 💙"
+    );
+}
+
+// LALER
+function laleOlustur() {
+    const lale = document.createElement("div");
+    lale.innerHTML = "🌷";
+    lale.classList.add("lale");
+    lale.style.left = Math.random() * window.innerWidth + "px";
+    lale.style.animationDuration = (3 + Math.random() * 4) + "s";
+    document.body.appendChild(lale);
+
+    setTimeout(() => {
+        lale.remove();
+    }, 7000);
+}
+
+setInterval(laleOlustur, 300);
+
+</script>
+
+</body>
+</html>
